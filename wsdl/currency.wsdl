@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions name="CurrencyService" targetNamespace="urn:currency-monitor"
+  xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+  xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="urn:currency-monitor">
+  <!-- JSON передаётся строкой внутри стандартного SOAP-конверта. -->
+  <wsdl:types>
+    <xsd:schema targetNamespace="urn:currency-monitor" elementFormDefault="qualified">
+      <xsd:element name="getValutes"><xsd:complexType><xsd:sequence/></xsd:complexType></xsd:element>
+      <xsd:element name="getValutesResponse"><xsd:complexType><xsd:sequence>
+        <xsd:element name="getValutesResult" type="xsd:string"/>
+      </xsd:sequence></xsd:complexType></xsd:element>
+      <xsd:element name="getValute"><xsd:complexType><xsd:sequence>
+        <xsd:element name="code" type="xsd:string"/>
+        <xsd:element name="fromDate" type="xsd:string"/>
+        <xsd:element name="toDate" type="xsd:string"/>
+      </xsd:sequence></xsd:complexType></xsd:element>
+      <xsd:element name="getValuteResponse"><xsd:complexType><xsd:sequence>
+        <xsd:element name="getValuteResult" type="xsd:string"/>
+      </xsd:sequence></xsd:complexType></xsd:element>
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="GetValutesRequest"><wsdl:part name="parameters" element="tns:getValutes"/></wsdl:message>
+  <wsdl:message name="GetValutesResponse"><wsdl:part name="parameters" element="tns:getValutesResponse"/></wsdl:message>
+  <wsdl:message name="GetValuteRequest"><wsdl:part name="parameters" element="tns:getValute"/></wsdl:message>
+  <wsdl:message name="GetValuteResponse"><wsdl:part name="parameters" element="tns:getValuteResponse"/></wsdl:message>
+  <wsdl:portType name="CurrencyPortType">
+    <wsdl:operation name="getValutes"><wsdl:input message="tns:GetValutesRequest"/><wsdl:output message="tns:GetValutesResponse"/></wsdl:operation>
+    <wsdl:operation name="getValute"><wsdl:input message="tns:GetValuteRequest"/><wsdl:output message="tns:GetValuteResponse"/></wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="CurrencySoapBinding" type="tns:CurrencyPortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="getValutes"><soap:operation soapAction="urn:currency-monitor/getValutes"/>
+      <wsdl:input><soap:body use="literal"/></wsdl:input><wsdl:output><soap:body use="literal"/></wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getValute"><soap:operation soapAction="urn:currency-monitor/getValute"/>
+      <wsdl:input><soap:body use="literal"/></wsdl:input><wsdl:output><soap:body use="literal"/></wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="CurrencyService">
+    <wsdl:port name="CurrencySoapPort" binding="tns:CurrencySoapBinding"><soap:address location="__SOAP_ADDRESS__"/></wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

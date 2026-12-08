@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f6fa">
+  <title>Currency Monitor — курсы ЦБ РФ</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner"><a class="brand" href="/"><span class="logo" aria-hidden="true">₽</span><span>Currency Monitor<small>Интеграция с Банком России</small></span></a>
+      <a class="wsdl" href="/soap?wsdl" target="_blank" rel="noopener">WSDL прокси ↗</a>
+    </div>
+  </header>
+  <main class="container">
+    <section class="hero">
+      <div><p class="eyebrow">ПРАКТИЧЕСКАЯ РАБОТА / SOAP 1.1</p><h1>Курсы валют <span>ЦБ РФ</span></h1><p>Официальные котировки и их история через собственный SOAP-прокси.</p></div>
+      <div class="connection"><span class="dot" id="connection-dot"></span><div><strong id="connection-label">Ожидание запроса</strong><small>Данные Банка России</small></div></div>
+    </section>
+    <section class="architecture" aria-label="Схема взаимодействия">
+      <div><span class="node-icon">01</span><strong>SOAP-клиент</strong><small>Браузер / CLI</small></div>
+      <span class="arrow" aria-hidden="true">⇄</span>
+      <div><span class="node-icon">02</span><strong>SOAP-прокси</strong><small>XML → JSON</small></div>
+      <span class="arrow" aria-hidden="true">⇄</span>
+      <div><span class="node-icon">03</span><strong>Банк России</strong><small>DailyInfoWebServ</small></div>
+    </section>
+    <div class="workspace">
+      <section class="panel currency-panel" aria-labelledby="currencies-title">
+        <div class="panel-head"><div><p class="eyebrow">01 / GETVALUTES</p><h2 id="currencies-title">Список валют</h2><p>Курсы за установленный ЦБ номинал</p></div><button id="reload" class="button primary" type="button">↻ Обновить</button></div>
+        <div class="list-controls"><label class="sr-only" for="search">Поиск валюты</label><input id="search" type="search" placeholder="Название или код валюты"><span id="list-count" class="pill">0 валют</span></div>
+        <p id="list-status" class="message" role="status">Нажмите «Обновить» для получения данных.</p>
+        <div class="table-scroll"><table><thead><tr><th>Код / валюта</th><th class="right">Курс, ₽</th><th><span class="sr-only">Выбрать валюту</span></th></tr></thead><tbody id="currency-rows"></tbody></table></div>
+      </section>
+      <section class="panel history-panel" aria-labelledby="history-title">
+        <div class="panel-head"><div><p class="eyebrow">02 / GETVALUTE</p><h2 id="history-title">Динамика курса</h2><p>История выбранной валюты за период</p></div></div>
+        <form id="history-form" novalidate>
+          <label for="code">Внутренний код валюты</label>
+          <input id="code" name="code" value="R01010" placeholder="R01010" required autocomplete="off">
+          <p id="selected-name" class="hint">Можно выбрать валюту из списка или ввести код вручную.</p>
+          <div class="date-grid"><div><label for="from">Начальная дата</label><input type="date" id="from" required value="2023-03-01"></div><div><label for="to">Конечная дата</label><input type="date" id="to" required value="2023-03-15"></div></div>
+          <button class="button primary wide" id="history-submit" type="submit">Получить историю →</button>
+        </form>
+        <p id="history-status" class="message" role="status">Задайте период и выполните запрос.</p>
+        <div class="history-stats">
+          <div><span>Минимум, ₽</span><strong id="min">—</strong></div><div><span>Максимум, ₽</span><strong id="max">—</strong></div><div><span>Котировки</span><strong id="points">—</strong></div>
+        </div>
+        <figure class="chart"><div id="chart-placeholder">График появится после запроса</div><svg id="chart-svg" viewBox="0 0 520 230" role="img" aria-label="Динамика курса валюты" hidden></svg><figcaption>Курс за номинал · даты котирования ЦБ</figcaption></figure>
+        <div class="history-table table-scroll"><table><thead><tr><th>Дата</th><th class="right">Курс, ₽</th></tr></thead><tbody id="history-rows"></tbody></table></div>
+      </section>
+    </div>
+    <section class="panel diagnostics" aria-labelledby="diagnostics-title">
+      <div class="panel-head"><div><p class="eyebrow">03 / ПРОТОКОЛ</p><h2 id="diagnostics-title">Диагностика SOAP</h2><p>Последний запрос пользовательского клиента к прокси</p></div><span id="diagnostic-tag" class="pill">Нет запросов</span></div>
+      <div class="diag-meta"><span>Операция: <strong id="diag-op">—</strong></span><span>HTTP: <strong id="diag-status">—</strong></span><span>Время: <strong id="diag-time">—</strong></span></div>
+      <details><summary>Исходный запрос XML</summary><pre id="raw-request">Запрос ещё не выполнен.</pre></details>
+      <details><summary>Исходный ответ XML</summary><pre id="raw-response">Ответ ещё не получен.</pre></details>
+      <details><summary>Преобразованный JSON</summary><pre id="raw-json">Нет данных.</pre></details>
+    </section>
+    <footer><span>Currency Monitor · Учебный проект</span><a href="https://www.cbr.ru/development/DWS/" target="_blank" rel="noopener">Документация ЦБ РФ ↗</a></footer>
+  </main>
+</body>
+</html>
